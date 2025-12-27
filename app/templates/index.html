@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="relative z-10 max-w-6xl mx-auto px-6 py-16">
+  <div class="glass rounded-3xl p-10">
+    <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <p class="mono text-xs uppercase tracking-[0.3em] text-slate-500">HomeVault</p>
+        <h1 class="text-4xl md:text-5xl font-semibold mt-4">A zero-knowledge private cloud.</h1>
+        <p class="text-lg text-slate-600 mt-4 max-w-2xl">
+          Encrypt everything in the browser before upload. Your file names, folder names, and metadata stay private.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <a href="/login" class="button-primary rounded-2xl px-6 py-3 text-center">Sign in</a>
+        <a href="/register" class="button-accent rounded-2xl px-6 py-3 text-center">Create account</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid gap-6 mt-10 md:grid-cols-3">
+    <div class="glass rounded-3xl p-6">
+      <h2 class="text-lg font-semibold">Encrypted metadata</h2>
+      <p class="text-sm text-slate-600 mt-3">File names, sizes, and types are encrypted client-side.</p>
+    </div>
+    <div class="glass rounded-3xl p-6">
+      <h2 class="text-lg font-semibold">Folder locks</h2>
+      <p class="text-sm text-slate-600 mt-3">Protect sensitive folders with secondary passwords.</p>
+    </div>
+    <div class="glass rounded-3xl p-6">
+      <h2 class="text-lg font-semibold">Modern previews</h2>
+      <p class="text-sm text-slate-600 mt-3">Stream video, preview images, PDFs, and text in the browser.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

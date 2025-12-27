@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="space-y-6">
+  <div class="glass rounded-3xl p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div>
+      <p class="mono text-sm uppercase tracking-[0.2em] text-slate-500">Admin</p>
+      <h1 class="text-3xl md:text-4xl font-bold">User management</h1>
+      <p class="text-slate-600 mt-2">Reset passwords and unlock accounts.</p>
+    </div>
+    <a class="px-4 py-2 border border-slate-300 rounded-full" href="/app">Back to vault</a>
+  </div>
+
+  <div class="glass rounded-2xl p-6">
+    <table class="w-full text-left border-separate border-spacing-y-3">
+      <thead>
+        <tr class="text-xs uppercase tracking-[0.2em] text-slate-400">
+          <th class="pl-2">Username</th>
+          <th>Status</th>
+          <th>Locked</th>
+          <th>Reset</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in users %}
+        <tr class="bg-white/80 shadow-sm">
+          <td class="pl-2 py-3 rounded-l-xl">{{ entry.username }}</td>
+          <td class="py-3">{% if entry.is_admin %}Admin{% else %}User{% endif %}</td>
+          <td class="py-3">{% if entry.locked_until %}Locked{% else %}Active{% endif %}</td>
+          <td class="py-3 pr-2 rounded-r-xl">
+            <form class="flex items-center gap-2" method="post" action="/admin/users/{{ entry.id }}/reset">
+              <input type="password" name="new_password" required placeholder="New password" class="rounded-xl border border-slate-200 px-3 py-2" />
+              <button class="px-3 py-2 bg-slate-900 text-white rounded-xl">Reset</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4" class="py-6 text-slate-500">No users found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

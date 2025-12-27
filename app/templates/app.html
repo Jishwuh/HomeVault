@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">HomeVault</div>
+      <div class="search">
+        <span class="search-icon">&#128269;</span>
+        <input id="search" placeholder="Search cloud drive" />
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="chip">Blue plan</button>
+      <div class="icon-row">
+        <button class="icon-button" title="Apps">&#9638;</button>
+        <button class="icon-button" title="Notifications">&#128276;</button>
+        <button class="avatar" id="user-avatar">J</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <aside class="sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-title">Vault</div>
+        <div id="user-label" class="sidebar-subtitle">Loading...</div>
+      </div>
+      <div class="sidebar-actions">
+        <button id="upload-button" class="primary">Upload</button>
+        <button id="new-folder" class="secondary">New folder</button>
+        <label class="secondary upload-label">
+          Upload files
+          <input id="file-input" type="file" multiple class="hidden" />
+        </label>
+        <label class="secondary upload-label">
+          Upload folder
+          <input id="folder-input" type="file" webkitdirectory directory class="hidden" />
+        </label>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-title">Navigation</div>
+        <button id="nav-root" class="nav-link">All files</button>
+        <button id="nav-locked" class="nav-link">Locked folders</button>
+        <button id="nav-admin" class="nav-link hidden">Admin</button>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-title">Session</div>
+        <button id="lock-session" class="nav-link">Lock session</button>
+        <button id="logout" class="nav-link">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <div>
+          <div id="breadcrumb" class="breadcrumb">Cloud drive</div>
+          <div class="title">Your encrypted space</div>
+        </div>
+        <div class="toolbar-actions">
+          <select id="sort" class="select">
+            <option value="name">Name</option>
+            <option value="type">Type</option>
+            <option value="date">Date</option>
+            <option value="size">Size</option>
+          </select>
+          <button class="icon-button" title="Grid">&#9634;</button>
+          <button class="icon-button" title="Info">&#9432;</button>
+        </div>
+      </div>
+
+      <div id="selection-bar" class="selection-bar hidden">
+        <div><span id="selection-count">0</span> selected</div>
+        <div class="selection-actions">
+          <button id="selection-clear" class="secondary">Clear</button>
+          <button id="selection-delete" class="danger">Delete</button>
+        </div>
+      </div>
+
+      <section id="item-section" class="content-grid">
+        <div class="content-header">
+          <div class="content-title">Items</div>
+          <div id="item-count" class="content-count">0 items</div>
+        </div>
+        <div id="item-grid" class="items"></div>
+        <div id="empty-state" class="empty">No files yet. Upload your first encrypted file.</div>
+      </section>
+
+      <section id="admin-panel" class="content-grid hidden">
+        <div class="content-header">
+          <div class="content-title">Admin console</div>
+          <button id="admin-back" class="secondary">Back to files</button>
+        </div>
+        <div id="admin-users" class="admin-users"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="upload-panel" class="upload-panel hidden">
+  <div class="upload-header">
+    <div>Uploads</div>
+    <button id="upload-close" class="secondary">Hide</button>
+  </div>
+  <div id="upload-list" class="upload-list"></div>
+</div>
+
+<div id="lock-modal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Unlock session</h3>
+    <p>Enter your password to decrypt your vault.</p>
+    <form id="unlock-form" class="modal-form">
+      <input type="password" name="password" class="input" placeholder="Password" required />
+      <button class="primary">Unlock</button>
+      <p id="unlock-error" class="error hidden"></p>
+    </form>
+  </div>
+</div>
+
+<div id="folder-unlock-modal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Unlock folder</h3>
+    <p>Enter the folder password to access its contents.</p>
+    <form id="folder-unlock-form" class="modal-form">
+      <input type="password" name="password" class="input" placeholder="Folder password" required />
+      <button class="primary">Unlock</button>
+      <p id="folder-unlock-error" class="error hidden"></p>
+    </form>
+  </div>
+</div>
+
+<div id="folder-modal" class="modal hidden">
+  <div class="modal-card">
+    <h3>New folder</h3>
+    <form id="folder-form" class="modal-form">
+      <input name="name" class="input" placeholder="Folder name" required />
+      <label class="checkbox-row">
+        <input id="folder-lock" type="checkbox" />
+        Password-protect this folder
+      </label>
+      <input id="folder-password" type="password" class="input hidden" placeholder="Folder password" />
+      <div class="button-row">
+        <button class="primary">Create</button>
+        <button id="folder-cancel" type="button" class="secondary">Cancel</button>
+      </div>
+      <p id="folder-error" class="error hidden"></p>
+    </form>
+  </div>
+</div>
+
+<div id="item-modal" class="modal hidden">
+  <div class="modal-card">
+    <h3 id="item-modal-title">Update item</h3>
+    <form id="item-form" class="modal-form">
+      <input id="item-name" name="name" class="input" placeholder="Name" required />
+      <select id="item-destination" class="input">
+        <option value="">Root</option>
+      </select>
+      <div class="button-row">
+        <button id="item-submit" class="primary">Save</button>
+        <button id="item-cancel" type="button" class="secondary">Cancel</button>
+      </div>
+      <p id="item-error" class="error hidden"></p>
+    </form>
+  </div>
+</div>
+
+<div id="viewer-modal" class="viewer hidden">
+  <div class="viewer-header viewer-overlay">
+    <button id="viewer-close" class="viewer-icon">&#10005;</button>
+    <div class="viewer-info">
+      <div id="viewer-title" class="viewer-title">Preview</div>
+      <div id="viewer-meta" class="viewer-meta">Item</div>
+    </div>
+    <div class="viewer-actions">
+      <button id="viewer-help" class="viewer-icon" title="Shortcuts">?</button>
+      <button id="viewer-download" class="viewer-icon" title="Download">&#8681;</button>
+    </div>
+  </div>
+  <button id="viewer-prev" class="viewer-nav left viewer-overlay">&#10094;</button>
+  <div id="viewer-body" class="viewer-body"></div>
+  <button id="viewer-next" class="viewer-nav right viewer-overlay">&#10095;</button>
+  <div id="viewer-toast" class="viewer-toast hidden"></div>
+  <div id="viewer-controls" class="viewer-controls hidden viewer-overlay">
+    <button id="viewer-play" class="viewer-control">&#9654;</button>
+    <div class="viewer-time">
+      <span id="viewer-current">0:00</span>
+      <input id="viewer-seek" type="range" min="0" max="100" value="0" />
+      <span id="viewer-duration">0:00</span>
+    </div>
+    <div class="viewer-volume">
+      <button id="viewer-mute" class="viewer-control">&#128266;</button>
+      <input id="viewer-volume" type="range" min="0" max="1" step="0.05" value="1" />
+    </div>
+    <button id="viewer-fullscreen" class="viewer-control">&#x26F6;</button>
+  </div>
+  <div class="viewer-footer">
+    <div class="viewer-progress">Use arrows to navigate</div>
+  </div>
+</div>
+
+<div id="viewer-help-overlay" class="viewer-help hidden">
+  <div class="viewer-help-card">
+    <h3>Player shortcuts</h3>
+    <ul>
+      <li><strong>Space</strong> Play/Pause</li>
+      <li><strong>&larr;/&rarr;</strong> Seek 10s</li>
+      <li><strong>&uarr;/&darr;</strong> Volume</li>
+      <li><strong>0-9</strong> Jump to 0–90%</li>
+    </ul>
+    <button id="viewer-help-close" class="secondary">Close</button>
+  </div>
+</div>
+
+<div id="context-menu" class="context-menu hidden">
+  <button data-action="preview">Preview</button>
+  <button data-action="download">Download</button>
+  <button data-action="info">Info</button>
+  <button data-action="move">Move</button>
+  <button data-action="rename">Rename</button>
+  <button data-action="copy">Copy image</button>
+  <button data-action="delete" class="danger">Delete</button>
+</div>
+
+<div id="info-modal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Item info</h3>
+    <div class="info-grid">
+      <div class="info-row"><span>Name</span><span id="info-name"></span></div>
+      <div class="info-row"><span>Type</span><span id="info-type"></span></div>
+      <div class="info-row"><span>Size</span><span id="info-size"></span></div>
+      <div class="info-row"><span>Added</span><span id="info-date"></span></div>
+    </div>
+    <div class="button-row">
+      <button id="info-close" class="secondary">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="confirm-modal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Confirm delete</h3>
+    <p>Are you 100% sure you want to delete the selected item(s)? This cannot be undone.</p>
+    <div class="button-row">
+      <button id="confirm-delete" class="danger">Delete</button>
+      <button id="confirm-cancel" class="secondary">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="relative z-10 max-w-5xl mx-auto px-6 py-16">
+  <div class="grid gap-8 lg:grid-cols-[1.2fr,0.8fr]">
+    <div class="glass rounded-3xl p-10">
+      <p class="mono text-xs uppercase tracking-[0.3em] text-slate-500">HomeVault</p>
+      <h1 class="text-4xl font-semibold mt-4">Welcome back</h1>
+      <p class="mt-4 text-slate-600">Log in to your private vault. Your keys never leave your device.</p>
+      <form id="login-form" class="mt-8 space-y-4">
+        <div>
+          <label class="text-sm text-slate-600">Username</label>
+          <input name="username" class="input mt-2" required />
+        </div>
+        <div>
+          <label class="text-sm text-slate-600">Password</label>
+          <input type="password" name="password" class="input mt-2" required />
+        </div>
+        <div>
+          <button id="toggle-recovery" type="button" class="text-xs text-slate-500">Use recovery key instead</button>
+          <input id="recovery-input" type="text" name="recovery_key" class="input mt-3 hidden" placeholder="Recovery key" />
+        </div>
+        <button class="button-primary w-full rounded-2xl py-3">Sign in</button>
+        <p id="login-error" class="text-sm text-rose-600 hidden"></p>
+      </form>
+      <p class="mt-6 text-sm text-slate-600">No account? <a href="/register" class="text-sky-600">Create one</a></p>
+    </div>
+    <div class="space-y-6">
+      <div class="glass rounded-3xl p-8">
+        <h2 class="text-lg font-semibold">Zero-knowledge encryption</h2>
+        <p class="mt-3 text-slate-600">All files, names, and metadata are encrypted before upload. We never see your keys.</p>
+      </div>
+      <div class="glass rounded-3xl p-8">
+        <h2 class="text-lg font-semibold">Session lock</h2>
+        <p class="mt-3 text-slate-600">We lock your session after inactivity and require a password to unlock.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/static/js/auth.js"></script>
+{% endblock %}
